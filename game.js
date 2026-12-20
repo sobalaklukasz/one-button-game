@@ -69,8 +69,8 @@ function resize() {
     : Math.max(top, Math.min((window.innerHeight - arena.height) / 2, bottom - arena.height));
   playerH = Math.min(arena.width, arena.height) * PLAYER_SIZE;
   playerW = playerH * (263 / 558); // keep the picture's proportions
-  awardH = Math.min(arena.width, arena.height) * 0.15;
-  awardW = awardH * (339 / 521);
+  awardH = Math.min(arena.width, arena.height) * 0.12;
+  awardW = awardH; // the coin is round
 
   if (awards.length === 0) spawnAwards();
 }
@@ -128,7 +128,7 @@ function overlaps(a, b) {
 }
 
 // ---------------------------------------------------------------------------
-// Awards: characters that wander around and bump into each other.
+// Awards: silver coins that wander around and bump into each other.
 // One of them at a time has a gold outline; touching that one gives points.
 // ---------------------------------------------------------------------------
 // How many awards each difficulty has. One is golden at a time, so harder
@@ -145,7 +145,7 @@ const SPEED_UP_PER_100 = 0.1;  // +10% speed for every 100 points...
 const MAX_SPEED_UP = 3;        // ...up to 3 times as fast
 const GOLD_SECONDS = 5;        // how long one award stays golden
 const BLINK_SECONDS = 1;       // the outline blinks during the last second
-const awardImage = loadImage("award.png");
+const awardImage = loadImage("award.png?v=2");
 let awardW = 0;
 let awardH = 0;
 // Each award: position as a fraction (0..1) like the player, a direction to
