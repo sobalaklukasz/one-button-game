@@ -71,7 +71,7 @@ function resize() {
     ? top
     : Math.max(top, Math.min((window.innerHeight - arena.height) / 2, bottom - arena.height));
   playerH = Math.min(arena.width, arena.height) * PLAYER_SIZE;
-  playerW = playerH * (306 / 558); // keep the picture's proportions
+  playerW = playerH * (263 / 558); // keep the picture's proportions
   awardH = playerH;
   awardW = awardH * (339 / 521);
 
