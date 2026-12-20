@@ -3,7 +3,7 @@ const ctx = canvas.getContext("2d");
 
 // Sizes are relative to the screen, so everything scales when the window resizes
 const ARENA_SIZE = 0.75;   // arena takes 3/4 of the screen width and height
-const PLAYER_SIZE = 0.15;  // player is 15% of the arena's shorter side (height)
+const PLAYER_SIZE = 0.18;  // player is 18% of the arena's shorter side (height)
 const PLAYER_SPEED = 0.5;  // arena's shorter side per second
 
 const GOLD = "#ffd700";
@@ -28,7 +28,7 @@ function loadImage(src) {
 const isReady = (image) => image.complete && image.naturalWidth > 0;
 
 // The character picture. It faces left as drawn; we mirror it when walking right.
-const sprite = loadImage("player.png");
+const sprite = loadImage("player.png?v=2");
 // Shown while touching the golden award
 const transformSprite = loadImage("player-transform.png");
 // The transformed picture is drawn smaller in its source image, so it's scaled
@@ -72,7 +72,7 @@ function resize() {
     : Math.max(top, Math.min((window.innerHeight - arena.height) / 2, bottom - arena.height));
   playerH = Math.min(arena.width, arena.height) * PLAYER_SIZE;
   playerW = playerH * (263 / 558); // keep the picture's proportions
-  awardH = playerH;
+  awardH = Math.min(arena.width, arena.height) * 0.15;
   awardW = awardH * (339 / 521);
 
   if (awards.length === 0) spawnAwards();
