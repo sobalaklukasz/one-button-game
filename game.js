@@ -29,11 +29,8 @@ const isReady = (image) => image.complete && image.naturalWidth > 0;
 
 // The character picture. It faces left as drawn; we mirror it when walking right.
 const sprite = loadImage("player.png?v=2");
-// Shown while touching the golden award
-const transformSprite = loadImage("player-transform.png");
-// The transformed picture is drawn smaller in its source image, so it's scaled
-// up by this much to keep the body the same size as the normal character
-const TRANSFORM_SCALE = 1.19;
+// While touching the golden award the character is drawn this much bigger
+const TOUCH_SCALE = 1.25;
 let facingRight = false;
 
 // Phones and tablets get on-screen arrows (their main pointer is a finger)
@@ -367,7 +364,7 @@ function stopSound() {
 // ---------------------------------------------------------------------------
 // Points: +100 when you start touching the golden award, then another +100
 // every half second for as long as you keep touching it. Meanwhile the
-// character stays transformed and the sound grows louder.
+// character stays bigger and the sound grows louder.
 // Bumping into any other award costs 200 points (but never below 0).
 // ---------------------------------------------------------------------------
 const AWARD_POINTS = 100;
@@ -454,14 +451,12 @@ function drawPopups() {
 
 function drawPlayer() {
   const box = playerBox();
-  const transformed = touchingGold;
-  const image = transformed ? transformSprite : sprite;
+  const image = sprite;
   if (!isReady(image)) return;
 
-  // Draw size, from the same pixel scale for both pictures, so the body
-  // stays the same size; both stand on the bottom of the player's box
+  // It grows from the feet up: always stands on the bottom of the player's box
   const pixel = playerH / 558;
-  const extra = transformed ? TRANSFORM_SCALE : 1;
+  const extra = touchingGold ? TOUCH_SCALE : 1;
   const w = image.naturalWidth * pixel * extra;
   const h = image.naturalHeight * pixel * extra;
   const centerX = box.x + box.w / 2;
